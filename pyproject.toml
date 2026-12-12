@@ -1,0 +1,31 @@
+[project]
+name = "ml-production-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "rollsy2", email = "mohamedahmedsayed2005@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "joblib>=1.6.0",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "python-dotenv>=1.2.4",
+    "scikit-learn>=1.10.0",
+    "seaborn>=0.13.2",
+]
+
+[project.scripts]
+ml-production-project = "ml_production_project:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "black>=26.12.0",
+    "ruff>=0.17.7",
+]
