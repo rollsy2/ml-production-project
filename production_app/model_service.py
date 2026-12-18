@@ -74,3 +74,24 @@ def predict(
     logger.info("Prediction completed for %d samples", len(X))
 
     return predictions
+
+
+def predict_from_features(
+    model: Pipeline,
+    features: dict[str, float],
+) -> np.ndarray:
+    """Convert validated API features into the model's expected DataFrame."""
+
+    expected_features = list(model.feature_names_in_)
+
+    input_features = {name.replace("_", " "): value for name, value in features.items()}
+
+    if set(input_features) != set(expected_features):
+        raise ValueError("Input features do not match the trained model.")
+
+    X = pd.DataFrame(
+        [input_features],
+        columns=expected_features,
+    )
+
+    return predict(model, X)
