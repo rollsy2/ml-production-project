@@ -14,6 +14,46 @@ The main focus is on:
 - Serving predictions through FastAPI.
 - Validating API inputs and outputs using Pydantic.
 
+## System Architecture
+
+The project is organized into two connected workflows: **Model Development** and **Model Serving**.
+
+The first workflow handles data loading, preprocessing, training, evaluation, and saving the fitted ML pipeline. The second workflow uses the saved pipeline to serve predictions through a FastAPI application with Pydantic input validation.
+
+### Project Workflow
+
+```mermaid
+flowchart TD
+    subgraph Training["Part 1 — Model Development"]
+        A[run.py] --> B[main.py]
+        B --> C[data.py]
+        B --> D[training.py]
+        B --> E[evaluation.py]
+        B --> F[model_service.py]
+        D --> G[preprocessing.py]
+        D --> H[config.py]
+        C --> H
+        F --> H
+        F --> I[(Saved ML Pipeline)]
+    end
+
+    subgraph Serving["Part 2 — Model Serving"]
+        J[Uvicorn] --> K[api.py]
+        K --> L[schemas.py]
+        K --> M[model_service.py]
+        M --> I
+        K --> N[JSON Response]
+    end
+``` 
+
+### Main Components
+
+- **Model Development:** Responsible for preparing data, training and evaluating the ML pipeline, and saving the fitted model.
+- **Model Serving:** Exposes the saved model through FastAPI endpoints.
+- **Pydantic Schemas:** Validate incoming prediction requests and define the response structure.
+- **Model Service:** Provides reusable model loading and inference functionality.
+- **Configuration and Logging:** Centralize application settings and operational logging.
+
 ## ML Pipeline
 
 The training workflow follows this process:
